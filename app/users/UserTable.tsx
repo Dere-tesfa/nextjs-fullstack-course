@@ -20,7 +20,7 @@ const UserTable = async ({ sortOrder }: Props) => {
   ); //sorting based on query param
   return (
     <div className="p-4 ml-1">
-      <h1>users</h1>
+      <h1 className="font-bold">users</h1>
       <table className="table table-zebra table-compact">
         <thead>
           <tr>

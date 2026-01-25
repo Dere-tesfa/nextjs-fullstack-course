@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import UserTable from "./UserTable";
 
 interface PageProps {
@@ -7,7 +8,11 @@ interface PageProps {
 }
 
 const Page = ({ searchParams }: PageProps) => {
-  return <UserTable sortOrder={searchParams.sortOrder} />;
+  return (
+    <div className="">
+      <UserTable sortOrder={searchParams.sortOrder} />;
+    </div>
+  );
 };
 
 export default Page;
