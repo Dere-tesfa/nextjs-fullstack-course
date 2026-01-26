@@ -11,3 +11,9 @@ export const GET = async (request: NextRequest) => {
   //   { id: 2, name: "gebre" },
   // ]);
 };
+
+export const POST = async (request: NextRequest) => {
+  const body = await request.json();
+  if (!body.name) return NextResponse.json({ message: "not found" });
+  return NextResponse.json({ id: body.id, name: body.name });
+};
