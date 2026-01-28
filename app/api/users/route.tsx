@@ -14,6 +14,29 @@ export const GET = async (request: NextRequest) => {
 
 export const POST = async (request: NextRequest) => {
   const body = await request.json();
-  if (!body.name) return NextResponse.json({ message: "not found" });
+  if (!body.name)
+    return NextResponse.json({ error: "not found" }, { status: 404 });
   return NextResponse.json({ id: body.id, name: body.name });
+};
+
+export const PUT = async (
+  request: NextRequest,
+  { params }: { params: { id: string } },
+) => {
+  const body = await request.json();
+
+  if (!body.name) {
+    return NextResponse.json({ error: "Name is required" }, { status: 400 });
+  }
+
+  const id = Number(params.id);
+
+  if (id > 10) {
+    return NextResponse.json({ error: "Not found!" }, { status: 404 });
+  }
+
+  return NextResponse.json({
+    id,
+    name: body.name,
+  });
 };
