@@ -7,7 +7,7 @@ export default function Home() {
       <main>
         <h1>hello world</h1>
         <ProductCard />
-        <button className="btn btn-neutral m-2">Click Me</button>
+        <button className="btn btn-accent m-2">Click Me</button>
       </main>
     </>
   );

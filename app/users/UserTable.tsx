@@ -2,21 +2,21 @@ import Link from "next/link";
 import { sort } from "fast-sort";
 interface User {
   id: number;
-  name: string;
-  email: string;
+  title: string;
+  body: string;
 }
 interface Props {
   sortOrder?: string;
 }
 const UserTable = async ({ sortOrder }: Props) => {
-  const res = await fetch("https://jsonplaceholder.typicode.com/users", {
+  const res = await fetch("https://jsonplaceholder.typicode.com/posts", {
     cache: "no-store",
   });
   const users: User[] = await res.json();
   console.log(users);
 
   const sortedUsers = sort(users).asc(
-    sortOrder === "email" ? (user) => user.email : (user) => user.name,
+    sortOrder === "title" ? (user) => user.title : (user) => user.body,
   ); //sorting based on query param
   return (
     <div className="p-4 ml-1">
@@ -25,18 +25,18 @@ const UserTable = async ({ sortOrder }: Props) => {
         <thead>
           <tr>
             <th>
-              <Link href="users/?sortOrder=name">Name</Link>
+              <Link href="users/?sortOrder=title">Title</Link>
             </th>
             <th>
-              <Link href="users/?sortOrder=email">Email</Link>
+              <Link href="users/?sortOrder=body">Body</Link>
             </th>
           </tr>
         </thead>
         <tbody>
-          {sortedUsers.map(({ id, name, email }) => (
+          {sortedUsers.map(({ id, title, body }) => (
             <tr key={id}>
-              <td>{name}</td>
-              <td>{email}</td>
+              <td>{title}</td>
+              <td>{body}</td>
             </tr>
           ))}
         </tbody>
