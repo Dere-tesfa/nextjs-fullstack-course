@@ -56,13 +56,20 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const body = await req.json();
+  const user = await prisma.user.findUnique({
+    where: { email: body.email },
+  });
 
-  const user = await prisma.user.create({
+  if (user) {
+    return NextResponse.json({ error: "User already exists" }, { status: 400 });
+  }
+
+  const newUser = await prisma.user.create({
     data: {
       email: body.email,
       name: body.name,
     },
   });
 
-  return NextResponse.json(user);
+  return NextResponse.json(newUser);
 }
