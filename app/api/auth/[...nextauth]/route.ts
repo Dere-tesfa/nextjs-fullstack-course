@@ -1,7 +1,7 @@
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
-const handler = NextAuth({
-providers:[
+export const authOptions = {
+  providers: [
     GoogleProvider({
         clientId: process.env.GOOGLE_CLIENT_ID!,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
@@ -9,6 +9,6 @@ providers:[
     })
 ]
 
-});
-
+}
+const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST }
