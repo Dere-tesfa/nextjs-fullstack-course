@@ -1,12 +1,12 @@
 import Link from "next/link";
-import React from "react";
 
 const Navbar = () => {
   return (
-    <div className="flex gap-4 p-4 bg-gray-300">
+    <div className="flex gap-4 p-4 bg-gray-300 space-x-3">
       <Link href="/">Home</Link>
       <Link href="/users">UserTable</Link>
       <Link href="/admin">Admin</Link>
+      <Link href="/api/auth/signin">Signin</Link>
     </div>
   );
 };
